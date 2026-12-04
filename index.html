@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <main>
@@ -248,6 +248,11 @@
     </section>
   </main>
 
+  <!-- Looping ocean surf audio (HTML5 audio plays on phones even in Silent Mode) -->
+  <audio id="seaAudio" loop preload="auto" playsinline>
+    <source src="assets/ocean-surf.wav" type="audio/wav" />
+  </audio>
+
   <!-- Minimal ambient audio toggle (muted by default for browser autoplay compatibility) -->
   <button
     type="button"
@@ -263,6 +268,6 @@
     <span class="sound-label">Sound Off</span>
   </button>
 
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>
