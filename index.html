@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sandesh &amp; Sivani — 07.02.2027</title>
+  <meta name="description" content="Wedding Invitation for Sandesh &amp; Sivani — February 7, 2027" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <main>
+    <!-- Page 1: Aerial Ocean Cover -->
+    <section class="beach-hero" id="beachHero" aria-label="Sandesh and Sivani Wedding Invitation Cover">
+      <!-- Local aerial ocean drone video (no external iframe or player overlays) -->
+      <div class="video-bg-wrapper" aria-hidden="true">
+        <video
+          class="ocean-video"
+          id="oceanVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        >
+          <source src="assets/ocean.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <!-- Subtle tonal scrim for crisp white calligraphy legibility over moving waves -->
+      <div class="shore-scrim" aria-hidden="true"></div>
+
+      <!-- Intertwined calligraphic S & S monogram, couple names, and wedding date -->
+      <div class="shore-content is-revealed" id="shoreContent" aria-label="Couple Monogram and Wedding Date">
+        <div class="monogram" aria-label="Intertwined S and S monogram">
+          <svg
+            class="monogram-svg"
+            viewBox="0 0 340 290"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="S and S calligraphic monogram"
+          >
+            <defs>
+              <!-- Single Copperplate/Spencerian slanted S with variable-width spine and delicate flourishes -->
+              <g id="calligraphic-s">
+                <path
+                  d="M 108 118
+                     C 62 114, 30 82, 42 42
+                     C 54 6, 114 4, 162 24
+                     C 186 34, 208 24, 224 12"
+                  stroke="#ffffff"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M 224 12
+                     C 198 28, 152 56, 120 94
+                     C 94 125, 76 150, 74 166
+                     C 82 152, 102 128, 130 98
+                     C 160 64, 200 32, 224 12 Z"
+                  fill="#ffffff"
+                />
+                <path
+                  d="M 74 166
+                     C 62 184, 78 206, 112 204
+                     C 150 202, 184 168, 178 134
+                     C 172 104, 126 100, 96 120
+                     C 70 138, 76 172, 112 184"
+                  stroke="#ffffff"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </defs>
+
+            <use href="#calligraphic-s" transform="translate(24, 14) scale(0.96)" />
+            <use href="#calligraphic-s" transform="translate(64, 68) scale(0.96)" />
+          </svg>
+        </div>
+
+        <div class="invitation-details">
+          <h1 class="couple-names">SANDESH <span class="ampersand">&amp;</span> SIVANI</h1>
+          <p class="wedding-date">07.02.2027</p>
+        </div>
+      </div>
+
+      <!-- Subtle scroll indicator to Page 2 -->
+      <a href="#story" class="scroll-cue" aria-label="Scroll down to our message">
+        <span class="scroll-label">Scroll</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Page 2: Dedicated Quote / Invitation Letter Page -->
+    <section class="quote-page" id="story" aria-label="Invitation Message">
+      <!-- Smooth coastal wave transition from Page 1 into sea shade -->
+      <div class="wave-transition" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,44 C260,88 520,6 760,38 C1020,72 1240,16 1440,42 L1440,90 L0,90 Z"
+            fill="#33504e"
+          />
+        </svg>
+      </div>
+
+      <div class="quote-container reveal-on-scroll">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+
+        <blockquote class="love-quote">
+          Every love story is unique, and ours has been shaped by the moments, laughter, and people who have walked beside us along the way. As we prepare to take this next step and begin our life together as husband and wife, we couldn&rsquo;t imagine celebrating without those who mean the most to us. We warmly invite you to join us in witnessing our vows, sharing in the joy of the occasion, and raising a glass to a lifetime of love, partnership, and new beginnings.
+        </blockquote>
+
+        <div class="editorial-divider editorial-divider--compact" aria-hidden="true">
+          <span></span>
+          <span class="divider-diamond"></span>
+          <span></span>
+        </div>
+
+        <p class="quote-signature">Sandesh &amp; Sivani</p>
+      </div>
+
+      <a href="#invitation" class="scroll-cue scroll-cue--section" aria-label="Scroll down to date and details">
+        <span class="scroll-label">Details</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Page 3: Save the Date & Celebration Overview -->
+    <section class="invitation-page" id="invitation" aria-label="Wedding Celebration Details">
+      <div class="invitation-container reveal-on-scroll">
+        <p class="eyebrow">Together With Their Families</p>
+
+        <h2 class="invite-heading">
+          Sandesh <span class="italic-amp">&amp;</span> Sivani
+        </h2>
+        <p class="invite-subtitle">
+          07 . 02 . 2027
+        </p>
+
+        <div class="editorial-divider" aria-hidden="true">
+          <span></span>
+          <span class="divider-diamond"></span>
+          <span></span>
+        </div>
+
+        <!-- Live Countdown to 07.02.2027 -->
+        <div class="countdown" id="countdown" aria-label="Countdown to the wedding day">
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cdDays">--</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cdHours">--</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cdMinutes">--</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cdSeconds">--</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Clean celebration detail cards -->
+        <div class="detail-grid">
+          <a href="#venue" class="detail-card detail-card--link" aria-label="Go to day, date, and venue map">
+            <p class="detail-kicker">Save The Date</p>
+            <h3 class="detail-title">Sunday, February 7, 2027</h3>
+            <p class="detail-note">View Day, Date &amp; Location &darr;</p>
+          </a>
+
+          <a href="#venue" class="detail-card detail-card--link" aria-label="Go to Dinesh Auditorium Kannur location">
+            <p class="detail-kicker">The Venue</p>
+            <h3 class="detail-title">Dinesh Auditorium</h3>
+            <p class="detail-note">Kannur, Kerala &middot; Directions &darr;</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Day, Date, Location & Clickable Google Map -->
+    <section class="venue-page" id="venue" aria-label="Wedding Day, Date, and Location">
+      <div class="venue-container reveal-on-scroll">
+        <div class="venue-grid">
+          <div class="venue-details">
+            <p class="eyebrow">Where &amp; When</p>
+            <h2 class="venue-heading">Save The Date</h2>
+
+            <dl class="venue-meta-list">
+              <div class="venue-meta-item">
+                <dt>Day</dt>
+                <dd>Sunday</dd>
+              </div>
+              <div class="venue-meta-item">
+                <dt>Date</dt>
+                <dd>February 7, 2027 <span class="venue-date-num">(07.02.2027)</span></dd>
+              </div>
+              <div class="venue-meta-item">
+                <dt>Location</dt>
+                <dd>
+                  Dinesh Auditorium, Kannur
+                  <span class="venue-sub">Kannur, Kerala</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Clickable Map Card beside the details -->
+          <div class="venue-map-card">
+            <iframe
+              class="venue-map-iframe"
+              title="Map of Dinesh Auditorium, Kannur"
+              src="https://maps.google.com/maps?q=Dinesh+Auditorium,+Kannur,+Kerala&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Dinesh+Auditorium,+Kannur,+Kerala"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-redirect-overlay"
+              aria-label="Open Dinesh Auditorium, Kannur in Google Maps"
+            >
+              <span class="map-pill">
+                Dinesh Auditorium, Kannur &middot; Open Google Maps &#8599;
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#beachHero" class="back-top-link" aria-label="Return to top cover">
+          Back to Top
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal ambient audio toggle (muted by default for browser autoplay compatibility) -->
+  <button
+    type="button"
+    class="sound-toggle"
+    id="soundToggle"
+    aria-label="Toggle ocean sound"
+    aria-pressed="false"
+    title="Toggle audio"
+  >
+    <span class="sound-waves" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="sound-label">Sound Off</span>
+  </button>
+
+  <script src="script.js?v=15"></script>
+</body>
+</html>
