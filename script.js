@@ -21,7 +21,7 @@
     soundToggle.addEventListener("click", async () => {
       if (!soundEnabled) {
         try {
-          seaAudio.volume = 0.42;
+          seaAudio.volume = 0.8;
           await seaAudio.play();
           soundEnabled = true;
         } catch (err) {
