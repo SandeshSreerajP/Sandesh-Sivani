@@ -635,47 +635,285 @@ body {
   border: 0;
   display: block;
   pointer-events: none;
-  filter: saturate(0.88) contrast(1.02);
+  /* Coastal dark teal map theme */
+  filter: invert(88%) hue-rotate(168deg) brightness(0.95) contrast(0.92) saturate(0.85);
 }
 
 .map-redirect-overlay {
   position: absolute;
   inset: 0;
   z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  padding: 1rem;
+  display: block;
   text-decoration: none;
-  background: linear-gradient(180deg, transparent 58%, rgba(12, 26, 26, 0.48) 100%);
+  cursor: pointer;
+  background: rgba(32, 68, 66, 0.18);
   transition: background 0.25s ease;
 }
 
 .map-redirect-overlay:hover {
-  background: linear-gradient(180deg, rgba(12, 26, 26, 0.06) 0%, rgba(12, 26, 26, 0.56) 100%);
+  background: rgba(32, 68, 66, 0.06);
 }
 
-.map-pill {
-  display: inline-flex;
+/* =========================================================================
+   Page 5: Funny "How We Met" Interactive Kerala Map
+   ========================================================================= */
+.journey-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #1c2f2e;
+  background-image:
+    radial-gradient(ellipse at 65% 28%, rgba(128, 165, 158, 0.11) 0%, transparent 62%),
+    linear-gradient(180deg, #1d3130 0%, #243d3b 52%, #192b2a 100%);
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 0.95rem;
+  justify-content: center;
+  padding: clamp(4.5rem, 9vh, 6.5rem) clamp(1.25rem, 4vw, 3rem) clamp(5rem, 10vh, 6.5rem);
+}
+
+.journey-container {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.journey-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--text-ivory);
+  margin-bottom: 0.55rem;
+}
+
+.journey-subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 2.1vw, 1.32rem);
+  color: var(--text-ivory-soft);
+  margin-bottom: clamp(2rem, 4.5vh, 3rem);
+}
+
+.journey-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4.5vw, 3.25rem);
+  align-items: stretch;
+  margin-bottom: clamp(1.8rem, 4vh, 2.5rem);
+}
+
+.kerala-map-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 30, 30, 0.44);
+  box-shadow: 0 18px 42px rgba(6, 14, 14, 0.34);
+}
+
+.kerala-map-svg {
+  width: 100%;
+  max-height: 430px;
+  height: auto;
+  display: block;
+}
+
+.route-line {
+  animation: routeDash 18s linear infinite;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -220;
+  }
+}
+
+.map-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.pin-pulse {
+  fill: rgba(255, 255, 255, 0.14);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.25s ease, transform 0.25s ease;
+}
+
+.pin-core {
+  fill: rgba(255, 255, 255, 0.72);
+  stroke: #1c2f2e;
+  stroke-width: 2;
+  transition: fill 0.25s ease, r 0.25s ease;
+}
+
+.pin-label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  fill: rgba(255, 255, 255, 0.78);
+  transition: fill 0.25s ease;
+}
+
+.pin-label--sub {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  fill: rgba(255, 255, 255, 0.56);
+}
+
+.map-pin:hover .pin-core,
+.map-pin.is-active .pin-core {
+  fill: #ffffff;
+}
+
+.map-pin.is-active .pin-pulse {
+  fill: rgba(255, 255, 255, 0.26);
+  animation: pinBeacon 1.8s ease-out infinite;
+}
+
+.map-pin.is-active .pin-label {
+  fill: #ffffff;
+}
+
+@keyframes pinBeacon {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+#routeTraveler {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.gps-bar {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.gps-status {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: var(--text-ivory-soft);
+}
+
+.replay-route-btn {
+  flex-shrink: 0;
+  padding: 0.45rem 0.8rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(20, 38, 38, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
   font-family: "Montserrat", sans-serif;
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: background 0.25s ease, transform 0.2s ease;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
-.map-redirect-overlay:hover .map-pill {
-  background: rgba(28, 56, 54, 0.94);
-  transform: translateY(-2px);
+.replay-route-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.56);
+}
+
+.story-stops {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.stop-card {
+  width: 100%;
+  text-align: left;
+  padding: clamp(1.15rem, 2.5vw, 1.5rem) clamp(1.2rem, 2.8vw, 1.6rem);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.28s ease, background 0.28s ease, transform 0.28s ease;
+}
+
+.stop-card:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stop-card.is-active {
+  border-color: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.11);
+  transform: translateX(4px);
+}
+
+.stop-kicker {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-ivory-muted);
+  margin-bottom: 0.38rem;
+}
+
+.stop-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.2vw, 1.52rem);
+  line-height: 1.25;
+  color: var(--text-ivory);
+  margin-bottom: 0.45rem;
+}
+
+.stop-body {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--text-ivory-soft);
+  margin-bottom: 0.55rem;
+}
+
+.stop-tag {
+  display: inline-block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.72);
+  font-style: italic;
+}
+
+.journey-footnote {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--text-ivory-muted);
+  margin-bottom: 1.8rem;
 }
 
 /* =========================================================================
@@ -750,7 +988,8 @@ body {
 }
 
 @media (max-width: 780px) {
-  .venue-grid {
+  .venue-grid,
+  .journey-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
@@ -762,6 +1001,10 @@ body {
   .venue-map-card {
     aspect-ratio: 16 / 11;
     min-height: 240px;
+  }
+
+  .stop-card.is-active {
+    transform: none;
   }
 }
 
@@ -809,20 +1052,22 @@ body {
     height: 28px;
   }
 
-  .map-pill {
-    font-size: 0.58rem;
-    letter-spacing: 0.08em;
-    padding: 0.45rem 0.75rem;
-    line-height: 1.35;
-  }
-
   .sound-toggle {
     padding: 0.45rem 0.75rem;
     font-size: 0.62rem;
   }
 
   .venue-page {
+    padding-bottom: 4.5rem;
+  }
+
+  .journey-page {
     padding-bottom: 5.5rem;
+  }
+
+  .gps-bar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
@@ -869,7 +1114,9 @@ body {
     transform: translateX(-50%);
   }
 
-  .scroll-line {
+  .scroll-line,
+  .route-line,
+  .map-pin.is-active .pin-pulse {
     animation: none;
   }
 

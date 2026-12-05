@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body>
   <main>
@@ -233,13 +233,202 @@
               rel="noopener noreferrer"
               class="map-redirect-overlay"
               aria-label="Open Dinesh Auditorium, Kannur in Google Maps"
-            >
-              <span class="map-pill">
-                Dinesh Auditorium, Kannur &middot; Open Google Maps &#8599;
-              </span>
-            </a>
+            ></a>
           </div>
         </div>
+
+        <a href="#journey" class="scroll-cue scroll-cue--section" aria-label="Scroll down to how we met map">
+          <span class="scroll-label">Our Route</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Page 5: Funny "How We Met" Interactive Kerala Map -->
+    <section class="journey-page" id="journey" aria-label="How We Met Coastal Map">
+      <div class="journey-container reveal-on-scroll">
+        <p class="eyebrow">How We Met &middot; The Kerala Commute</p>
+        <h2 class="journey-heading">500 km, Three Cities &amp; Zero Chill</h2>
+        <p class="journey-subtitle">
+          From Kannur classrooms to Ernakulam, Alappuzha &amp; Technopark weekend dashes
+        </p>
+
+        <div class="journey-grid">
+          <!-- Interactive Kerala Coastal SVG Map -->
+          <div class="kerala-map-card">
+            <svg
+              class="kerala-map-svg"
+              viewBox="0 0 360 460"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Illustrated map of Kerala showing Kannur, Alappuzha, and Trivandrum"
+            >
+              <defs>
+                <linearGradient id="keralaLandGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#355855" />
+                  <stop offset="100%" stop-color="#274341" />
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle nautical coordinate grid -->
+              <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                <line x1="0" y1="115" x2="360" y2="115" />
+                <line x1="0" y1="230" x2="360" y2="230" />
+                <line x1="0" y1="345" x2="360" y2="345" />
+                <line x1="90" y1="0" x2="90" y2="460" />
+                <line x1="180" y1="0" x2="180" y2="460" />
+                <line x1="270" y1="0" x2="270" y2="460" />
+              </g>
+
+              <!-- Arabian Sea water ripples & label -->
+              <g fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-linecap="round">
+                <path d="M 32 190 Q 48 182 64 190 T 96 190" />
+                <path d="M 46 258 Q 62 250 78 258 T 110 258" />
+                <path d="M 68 330 Q 84 322 100 330 T 132 330" />
+              </g>
+              <text
+                x="44"
+                y="224"
+                fill="rgba(255,255,255,0.28)"
+                font-family="Montserrat, sans-serif"
+                font-size="9"
+                letter-spacing="4"
+                transform="rotate(-18 44 224)"
+              >
+                ARABIAN SEA
+              </text>
+
+              <!-- Stylized Kerala coastline silhouette -->
+              <path
+                class="kerala-outline"
+                d="M 92 52
+                   C 118 48, 148 52, 166 64
+                   C 186 78, 204 102, 214 128
+                   C 226 156, 246 172, 244 196
+                   C 242 216, 268 228, 274 252
+                   C 280 278, 266 302, 278 332
+                   C 288 358, 294 388, 282 418
+                   C 276 426, 268 424, 260 410
+                   C 244 386, 224 358, 206 322
+                   C 194 298, 184 274, 174 238
+                   C 162 204, 144 176, 126 144
+                   C 108 112, 92 84, 92 52 Z"
+                fill="url(#keralaLandGrad)"
+                stroke="rgba(255,255,255,0.34)"
+                stroke-width="1.4"
+              />
+
+              <!-- Curved route connecting Kannur -> Ernakulam -> Alappuzha -> Trivandrum -->
+              <path
+                id="journeyRoutePath"
+                class="route-line"
+                d="M 120 117 Q 145 200 186 265 Q 196 290 206 313 Q 228 358 259 394"
+                fill="none"
+                stroke="rgba(255,255,255,0.72)"
+                stroke-width="2"
+                stroke-dasharray="5 6"
+                stroke-linecap="round"
+              />
+
+              <!-- Animated traveler dot along route -->
+              <g id="routeTraveler" style="transform: translate(120px, 117px);">
+                <circle r="10" fill="rgba(255, 255, 255, 0.16)" />
+                <circle r="4.5" fill="#ffffff" />
+              </g>
+
+              <!-- Pin 1: Kannur -->
+              <g
+                class="map-pin is-active"
+                data-stop="kannur"
+                tabindex="0"
+                role="button"
+                aria-label="Kannur school and home story"
+                transform="translate(120, 117)"
+              >
+                <circle class="pin-pulse" r="14" />
+                <circle class="pin-core" r="6" />
+                <text class="pin-label" x="14" y="4">KANNUR</text>
+              </g>
+
+              <!-- Subtle Ernakulam college waypoint -->
+              <g class="map-waypoint" transform="translate(186, 265)">
+                <circle r="3.5" fill="rgba(255, 255, 255, 0.6)" />
+                <text class="pin-label pin-label--sub" x="-10" y="3" text-anchor="end">ERNAKULAM</text>
+              </g>
+
+              <!-- Pin 2: Alappuzha -->
+              <g
+                class="map-pin"
+                data-stop="alappuzha"
+                tabindex="0"
+                role="button"
+                aria-label="Alappuzha medical college story"
+                transform="translate(206, 313)"
+              >
+                <circle class="pin-pulse" r="14" />
+                <circle class="pin-core" r="6" />
+                <text class="pin-label" x="-14" y="4" text-anchor="end">ALAPPUZHA</text>
+              </g>
+
+              <!-- Pin 3: Trivandrum -->
+              <g
+                class="map-pin"
+                data-stop="trivandrum"
+                tabindex="0"
+                role="button"
+                aria-label="Trivandrum Technopark commute story"
+                transform="translate(259, 394)"
+              >
+                <circle class="pin-pulse" r="14" />
+                <circle class="pin-core" r="6" />
+                <text class="pin-label" x="-14" y="4" text-anchor="end">TRIVANDRUM</text>
+              </g>
+            </svg>
+
+            <div class="gps-bar">
+              <span class="gps-status" id="gpsStatus">
+                GPS: Schoolmates &amp; neighbours in Kannur &mdash; where it all began.
+              </span>
+              <button type="button" class="replay-route-btn" id="replayRouteBtn">
+                Replay Route &#8634;
+              </button>
+            </div>
+          </div>
+
+          <!-- Funny Story Cards beside the map -->
+          <div class="story-stops">
+            <button type="button" class="stop-card is-active" data-stop="kannur">
+              <span class="stop-kicker">Stop 01 &middot; School &amp; Home</span>
+              <h3 class="stop-title">Kannur &mdash; Classrooms &amp; Home Turf</h3>
+              <p class="stop-body">
+                Same school, same hometown, both our homes right here. What started with surviving morning assemblies and borrowing notes eventually became a lifetime home address.
+              </p>
+              <span class="stop-tag">Mood: From school uniforms to wedding outfits</span>
+            </button>
+
+            <button type="button" class="stop-card" data-stop="alappuzha">
+              <span class="stop-kicker">Stop 02 &middot; College Era (Ernakulam &harr; Alappuzha)</span>
+              <h3 class="stop-title">Alappuzha &mdash; The Doctor &amp; The Ernakulam Guy</h3>
+              <p class="stop-body">
+                She was busy becoming a real doctor in Alappuzha; I was in college in Ernakulam pretending my schedule was just as serious. Suddenly every excuse led south to Alappuzha.
+              </p>
+              <span class="stop-tag">Mood: &ldquo;Doctor, I think I have a mild case of missing you&rdquo;</span>
+            </button>
+
+            <button type="button" class="stop-card" data-stop="trivandrum">
+              <span class="stop-kicker">Stop 03 &middot; Technopark Express</span>
+              <h3 class="stop-title">Trivandrum &rarr; Alappuzha Weekend Runner</h3>
+              <p class="stop-body">
+                Got placed at Technopark Trivandrum&mdash;and instantly unlocked the Trivandrum-to-Alappuzha shuttle lifestyle. Five days of office meetings, two days of speeding back up to see her.
+              </p>
+              <span class="stop-tag">Mood: Train ticket history deserves a frequent-flyer trophy</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="journey-footnote">
+          Kannur schoolmates &middot; Ernakulam &amp; Alappuzha college days &middot; Technopark commutes &middot; Back home 07.02.2027
+        </p>
 
         <a href="#beachHero" class="back-top-link" aria-label="Return to top cover">
           Back to Top
@@ -248,26 +437,26 @@
     </section>
   </main>
 
-  <!-- Looping ocean surf audio (HTML5 audio plays on phones even in Silent Mode) -->
-  <audio id="seaAudio" loop preload="auto" playsinline>
-    <source src="assets/ocean-surf.wav?v=18" type="audio/wav" />
+  <!-- Single ocean wave hit sound (plays once on enter or return, no endless loop) -->
+  <audio id="seaAudio" preload="auto" playsinline>
+    <source src="assets/ocean-surf.wav?v=23" type="audio/wav" />
   </audio>
 
-  <!-- Minimal ambient audio toggle (muted by default for browser autoplay compatibility) -->
+  <!-- Minimal ambient audio toggle -->
   <button
     type="button"
     class="sound-toggle"
     id="soundToggle"
-    aria-label="Toggle ocean sound"
+    aria-label="Play or pause ocean wave sound"
     aria-pressed="false"
-    title="Toggle audio"
+    title="Ocean wave sound"
   >
     <span class="sound-waves" aria-hidden="true">
       <span></span><span></span><span></span>
     </span>
-    <span class="sound-label">Sound Off</span>
+    <span class="sound-label">Wave Sound</span>
   </button>
 
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=26"></script>
 </body>
 </html>
